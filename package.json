@@ -1,0 +1,16 @@
+{
+  "name": "waabigwan-strain-picker-v3",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site \u2014 no build step'",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "node-fetch": "^3.3.2",
+    "p-limit": "^4.0.0"
+  }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waabigwan Strain Picker</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2.0.6/css/pico.min.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li>
+          <img src="/assets/logo.svg" alt="Waabigwan Logo" style="height:42px" onerror="this.style.display='none'">
+        </li>
+      </ul>
+      <ul>
+        <li><strong>Waabigwan Strain Picker</strong></li>
+      </ul>
+      <ul>
+        <li><small>Auto-updating menus</small></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="controls" class="card">
+      <h2>Pick a Store & Categories</h2>
+      <div class="grid">
+        <div>
+          <label for="store">Store</label>
+          <select id="store">
+            <option value="st-cloud">St Cloud</option>
+            <option value="mahnomen">Mahnomen</option>
+            <option value="moorhead">Moorhead</option>
+          </select>
+        </div>
+        <div>
+          <label for="categories">Categories (choose one or more)</label>
+          <select id="categories" multiple size="4">
+            <option value="flower" selected>Flower</option>
+            <option value="pre-rolls" selected>Pre-rolls</option>
+            <option value="carts" selected>Carts</option>
+            <option value="edibles" selected>Edibles</option>
+          </select>
+          <small class="muted">Tip: tap to select/deselect multiple.</small>
+        </div>
+      </div>
+
+      <details open>
+        <summary><strong>Advanced Scoring</strong> <span class="muted">— tune how items are ranked</span></summary>
+
+        <p class="help">
+          Weights are percentages and auto-normalize to 100%. Use Flavors/Effects to guide the "Profile match" score.
+        </p>
+
+        <div class="grid sliders">
+          <div class="slider-block">
+            <label for="w_potency">Potency (THC)</label>
+            <div class="row">
+              <input type="range" id="w_potency" min="0" max="100" step="5" value="35" />
+              <span class="val" id="w_potency_val">35%</span>
+            </div>
+            <small>Higher THC → higher score</small>
+          </div>
+
+          <div class="slider-block">
+            <label for="w_value">Value</label>
+            <div class="row">
+              <input type="range" id="w_value" min="0" max="100" step="5" value="20" />
+              <span class="val" id="w_value_val">20%</span>
+            </div>
+            <small>Lower $/g → higher score</small>
+          </div>
+
+          <div class="slider-block">
+            <label for="w_profile">Profile match</label>
+            <div class="row">
+              <input type="range" id="w_profile" min="0" max="100" step="5" value="25" />
+              <span class="val" id="w_profile_val">25%</span>
+            </div>
+            <small>Matches selected flavors & effects</small>
+          </div>
+
+          <div class="slider-block">
+            <label for="w_fresh">Freshness</label>
+            <div class="row">
+              <input type="range" id="w_fresh" min="0" max="100" step="5" value="10" />
+              <span class="val" id="w_fresh_val">10%</span>
+            </div>
+            <small>Hints like “new batch”, dates, harvest notes</small>
+          </div>
+
+          <div class="slider-block">
+            <label for="w_pop">Popularity</label>
+            <div class="row">
+              <input type="range" id="w_pop" min="0" max="100" step="5" value="10" />
+              <span class="val" id="w_pop_val">10%</span>
+            </div>
+            <small>Recurring strains & descriptor richness</small>
+          </div>
+        </div>
+
+        <div class="weights-summary">
+          <span>Total: <strong id="weights_total">100%</strong></span>
+          <span class="muted">Effective mix →</span>
+          <code id="weights_effective">THC 35% • Value 20% • Profile 25% • Fresh 10% • Pop 10%</code>
+        </div>
+
+        <div class="grid prefs">
+          <div>
+            <label for="flavors">Flavors (multi-select)</label>
+            <select id="flavors" multiple size="8">
+              <option>diesel</option>
+              <option>citrus</option>
+              <option>lemon</option>
+              <option>orange</option>
+              <option>lime</option>
+              <option>berry</option>
+              <option>grape</option>
+              <option>tropical</option>
+              <option>pineapple</option>
+              <option>apple</option>
+              <option>sweet</option>
+              <option>earthy</option>
+              <option>pine</option>
+              <option>woody</option>
+              <option>spicy</option>
+              <option>pepper</option>
+              <option>mint</option>
+              <option>vanilla</option>
+              <option>chocolate</option>
+              <option>coffee</option>
+              <option>cheese</option>
+              <option>skunk</option>
+            </select>
+          </div>
+          <div>
+            <label for="effects">Effects (multi-select)</label>
+            <select id="effects" multiple size="8">
+              <option>relaxing</option>
+              <option>calm</option>
+              <option>happy</option>
+              <option>uplifted</option>
+              <option>euphoric</option>
+              <option>creative</option>
+              <option>focus</option>
+              <option>energetic</option>
+              <option>talkative</option>
+              <option>sleepy</option>
+              <option>hungry</option>
+              <option>aroused</option>
+              <option>pain relief</option>
+              <option>stress relief</option>
+              <option>anxiety relief</option>
+            </select>
+          </div>
+          <div class="buttons">
+            <button id="savePrefs">Save preferences</button>
+            <button class="secondary" id="resetPrefs">Reset</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="cta-row">
+        <button id="load">Load & Rank</button>
+        <button class="secondary" id="refresh">Refresh Cache</button>
+      </div>
+    </section>
+
+    <section id="results" class="card">
+      <h2>Results</h2>
+      <p id="status" class="muted">Choose a store & categories, then press <b>Load & Rank</b>.</p>
+      <div id="list" class="results-list"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>Built with Pico • Colors inspired by Waabigwan</small>
+  </footer>
+
+  <script src="/script.js" type="module"></script>
+</body>
+</html>
